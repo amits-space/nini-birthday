@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Chaos Archive</title>
+
+  <!-- Handwritten Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet">
+
+  <!-- External Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+  <!-- =========================================
+       SHARED SVG FILTER FOR HAND DRAWN WOBBLY LINES
+       Applies feTurbulence + feDisplacementMap to sketches.
+       ========================================= -->
+  <svg width="0" height="0" style="position:absolute;" aria-hidden="true">
+    <defs>
+      <filter id="handDrawnFilter" x="-15%" y="-15%" width="130%" height="130%">
+        <feTurbulence type="turbulence" baseFrequency="0.028" numOctaves="3" seed="7" result="wobbleNoise" />
+        <feDisplacementMap in="SourceGraphic" in2="wobbleNoise" scale="2.6" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- =========================================
+       BACKGROUND PARALLAX STARS (DECORATIVE)
+       ========================================= -->
+  <div class="parallaxBg" aria-hidden="true">
+    <div class="parallaxLayer" id="parallaxLayerSlow">
+      <svg class="bgStar" style="top: 8%; left: 7%; width: 26px;" viewBox="0 0 30 30">
+        <path d="M15 2 L18 11 L28 15 L18 19 L15 28 L12 19 L2 15 L12 11 Z" fill="#F8C8DC" stroke="#4A3F35"
+          stroke-width="1.5" />
+      </svg>
+      <svg class="bgStar" style="top: 24%; right: 9%; width: 22px;" viewBox="0 0 30 30">
+        <path d="M15 2 L18 11 L28 15 L18 19 L15 28 L12 19 L2 15 L12 11 Z" fill="#C8F0E0" stroke="#4A3F35"
+          stroke-width="1.5" />
+      </svg>
+      <svg class="bgStar" style="top: 46%; left: 5%; width: 28px;" viewBox="0 0 30 30">
+        <path d="M15 3 L18 12 L27 12 L20 18 L22 27 L15 22 L8 27 L10 18 L3 12 L12 12 Z" fill="#E0D4F7" stroke="#4A3F35"
+          stroke-width="1.5" />
+      </svg>
+      <svg class="bgStar" style="top: 68%; right: 6%; width: 24px;" viewBox="0 0 30 30">
+        <path d="M15 2 L18 11 L28 15 L18 19 L15 28 L12 19 L2 15 L12 11 Z" fill="#FFDAB9" stroke="#4A3F35"
+          stroke-width="1.5" />
+      </svg>
+      <svg class="bgStar" style="top: 86%; left: 10%; width: 24px;" viewBox="0 0 30 30">
+        <path d="M15 3 L18 12 L27 12 L20 18 L22 27 L15 22 L8 27 L10 18 L3 12 L12 12 Z" fill="#F8C8DC" stroke="#4A3F35"
+          stroke-width="1.5" />
+      </svg>
+    </div>
+
+    <div class="parallaxLayer" id="parallaxLayerFast">
+      <svg class="bgStar" style="top: 17%; left: 16%; width: 16px;" viewBox="0 0 30 30">
+        <circle cx="15" cy="15" r="5" fill="#E0D4F7" stroke="#4A3F35" stroke-width="1.4" />
+      </svg>
+      <svg class="bgStar" style="top: 38%; right: 15%; width: 18px;" viewBox="0 0 30 30">
+        <path d="M15 4 L17 13 L26 15 L17 17 L15 26 L13 17 L4 15 L13 13 Z" fill="#FFDAB9" stroke="#4A3F35"
+          stroke-width="1.4" />
+      </svg>
+      <svg class="bgStar" style="top: 58%; left: 14%; width: 16px;" viewBox="0 0 30 30">
+        <circle cx="15" cy="15" r="5" fill="#C8F0E0" stroke="#4A3F35" stroke-width="1.4" />
+      </svg>
+      <svg class="bgStar" style="top: 78%; right: 14%; width: 18px;" viewBox="0 0 30 30">
+        <path d="M15 4 L17 13 L26 15 L17 17 L15 26 L13 17 L4 15 L13 13 Z" fill="#F8C8DC" stroke="#4A3F35"
+          stroke-width="1.4" />
+      </svg>
+    </div>
+  </div>
+
+  <!-- Small sparkle that follows the scroll progress -->
+  <div class="scrollTrackerStar" id="scrollTrackerStar" aria-hidden="true">
+    <svg viewBox="0 0 36 36" width="100%" height="100%">
+      <path d="M18 2 L22 14 L34 18 L22 22 L18 34 L14 22 L2 18 L14 14 Z" fill="#FFDAB9" stroke="#4A3F35" stroke-width="2"
+        stroke-linejoin="round" />
+    </svg>
+  </div>
+
+  <!-- Confetti container used when "Make a wish" is clicked -->
+  <div class="confettiContainer" id="confettiContainer" aria-hidden="true"></div>
+
+  <main class="pageContainer">
+
+    <!-- =========================================
+         SECTION 1: OPENING HERO
+         Title, subtitle, V shape stargazing sketch, and scroll hint.
+         ========================================= -->
+    <section class="heroSection revealOnScroll" id="heroSection">
+      <h1 class="heroTitle">Our Chaos Archive</h1>
+      <p class="heroSubtitle">Every* messy, funny, and slightly embarrassing moment of us</p>
+
+      <div class="heroSketchWrap">
+        <!-- Hero Sketch: Girl and taller boy lying in a V shape under sparkly stars -->
+        <svg class="sketchSvg" viewBox="0 0 420 260" xmlns="http://www.w3.org/2000/svg" role="img"
+          aria-label="Hand drawn sketch of two friends lying in a V shape looking at a starry sky">
+          <g filter="url(#handDrawnFilter)">
+            <!-- Soft sky wash behind stars -->
+            <path class="sketchFill" d="M30 85 Q210 15 390 85 L390 25 Q210 -5 30 25 Z" fill="#E0D4F7" opacity="0.45" />
+
+            <!-- Sparkly stars and moon in the sky -->
+            <path d="M58 46 L62 34 L66 46 L78 50 L66 54 L62 66 L58 54 L46 50 Z" fill="#FFDAB9" class="sketchFill" />
+            <path d="M58 46 L62 34 L66 46 L78 50 L66 54 L62 66 L58 54 L46 50 Z" fill="none" stroke="#4A3F35"
+              stroke-width="2" stroke-linejoin="round" />
+
+            <path d="M135 28 L138 20 L141 28 L149 31 L141 34 L138 42 L135 34 L127 31 Z" fill="#F8C8DC"
+              class="sketchFill" />
+            <path d="M135 28 L138 20 L141 28 L149 31 L141 34 L138 42 L135 34 L127 31 Z" fill="none" stroke="#4A3F35"
+              stroke-width="1.8" stroke-linejoin="round" />
+
+            <path d="M210 22 L213 12 L216 22 L226 25 L216 28 L213 38 L210 28 L200 25 Z" fill="#C8F0E0"
+              class="sketchFill" />
+            <path d="M210 22 L213 12 L216 22 L226 25 L216 28 L213 38 L210 28 L200 25 Z" fill="none" stroke="#4A3F35"
+              stroke-width="2" stroke-linejoin="round" />
+
+            <path d="M292 34 L295 24 L298 34 L308 37 L298 40 L295 50 L292 40 L282 37 Z" fill="#FFDAB9"
+              class="sketchFill" />
+            <path d="M292 34 L295 24 L298 34 L308 37 L298 40 L295 50 L292 40 L282 37 Z" fill="none" stroke="#4A3F35"
+              stroke-width="1.8" stroke-linejoin="round" />
+
+            <path d="M358 52 C348 48 346 66 358 68 C344 74 338 56 346 44 C350 40 356 44 358 52 Z" fill="#FFDAB9"
+              class="sketchFill" />
+            <path d="M358 52 C348 48 346 66 358 68 C344 74 338 56 346 44 C350 40 356 44 358 52 Z" fill="none"
+              stroke="#4A3F35" stroke-width="2" stroke-linecap="round" />
+
+            <!-- Little grass squiggles around them -->
+            <path d="M40 226 Q48 214 55 227 Q62 218 68 228" fill="none" stroke="#4A3F35" stroke-width="2"
+              stroke-linecap="round" />
+            <path d="M342 230 Q350 218 358 231 Q366 220 374 231" fill="none" stroke="#4A3F35" stroke-width="2"
+              stroke-linecap="round" />
+
+            <!-- Girl (left side of the V, slightly shorter) -->
+            <!-- Pigtails -->
+            <path d="M172 78 C160 66 154 78 164 90" fill="none" stroke="#4A3F35" stroke-width="2.4"
+              stroke-linecap="round" />
+            <path d="M196 68 C196 54 208 56 205 70" fill="none" stroke="#4A3F35" stroke-width="2.4"
+              stroke-linecap="round" />
+            <!-- Head -->
+            <circle cx="186" cy="92" r="22" fill="#FFF9DB" class="sketchFill" />
+            <circle cx="186" cy="92" r="22" fill="none" stroke="#4A3F35" stroke-width="2.6" />
+            <!-- Dot eyes and cute smile -->
+            <circle cx="180" cy="89" r="2.3" fill="#4A3F35" class="sketchFill" />
+            <circle cx="193" cy="91" r="2.3" fill="#4A3F35" class="sketchFill" />
+            <path d="M181 98 Q186 103 192 99" fill="none" stroke="#4A3F35" stroke-width="2" stroke-linecap="round" />
+            <circle cx="175" cy="95" r="3.5" fill="#F8C8DC" class="sketchFill" />
+            <!-- Girl body angled down-left -->
+            <path d="M174 111 L142 156 L160 168 L182 114" fill="#F8C8DC" class="sketchFill" />
+            <path d="M174 111 L142 156 L160 168 L182 114" fill="none" stroke="#4A3F35" stroke-width="2.5"
+              stroke-linejoin="round" stroke-linecap="round" />
+            <!-- Stick arms -->
+            <path d="M167 123 L138 118" fill="none" stroke="#4A3F35" stroke-width="2.4" stroke-linecap="round" />
+            <path d="M175 130 L176 158" fill="none" stroke="#4A3F35" stroke-width="2.4" stroke-linecap="round" />
+            <!-- Legs spread to bottom-left -->
+            <path d="M145 160 L114 210 L103 206" fill="none" stroke="#4A3F35" stroke-width="2.6" stroke-linecap="round"
+              stroke-linejoin="round" />
+            <path d="M156 167 L128 219 L117 217" fill="none" stroke="#4A3F35" stroke-width="2.6" stroke-linecap="round"
+              stroke-linejoin="round" />
+
+            <!-- Taller Boy (right side of the V) -->
+            <!-- Messy hair tufts -->
+            <path d="M222 72 L228 58 L236 70 L246 58 L248 74" fill="none" stroke="#4A3F35" stroke-width="2.4"
+              stroke-linecap="round" stroke-linejoin="round" />
+            <!-- Head touching near girl's head -->
+            <circle cx="234" cy="92" r="23" fill="#FFF9DB" class="sketchFill" />
+            <circle cx="234" cy="92" r="23" fill="none" stroke="#4A3F35" stroke-width="2.6" />
+            <!-- Dot eyes and grin -->
+            <circle cx="227" cy="90" r="2.3" fill="#4A3F35" class="sketchFill" />
+            <circle cx="241" cy="89" r="2.3" fill="#4A3F35" class="sketchFill" />
+            <path d="M228 99 Q235 104 242 98" fill="none" stroke="#4A3F35" stroke-width="2" stroke-linecap="round" />
+            <!-- Boy longer body angled down-right -->
+            <path d="M238 114 L268 172 L288 160 L249 111" fill="#C8F0E0" class="sketchFill" />
+            <path d="M238 114 L268 172 L288 160 L249 111" fill="none" stroke="#4A3F35" stroke-width="2.5"
+              stroke-linejoin="round" stroke-linecap="round" />
+            <!-- Stick arms -->
+            <path d="M254 121 L286 112" fill="none" stroke="#4A3F35" stroke-width="2.4" stroke-linecap="round" />
+            <path d="M245 130 L242 162" fill="none" stroke="#4A3F35" stroke-width="2.4" stroke-linecap="round" />
+            <!-- Longer legs spread to bottom-right -->
+            <path d="M270 171 L306 232 L318 228" fill="none" stroke="#4A3F35" stroke-width="2.6" stroke-linecap="round"
+              stroke-linejoin="round" />
+            <path d="M284 163 L325 221 L336 216" fill="none" stroke="#4A3F35" stroke-width="2.6" stroke-linecap="round"
+              stroke-linejoin="round" />
+          </g>
+        </svg>
+      </div>
+
+      <div class="scrollHint">
+        <span>Scroll down</span>
+        <span class="scrollArrow" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M12 4 L12 18 M6 13 L12 19 L18 13" stroke="#4A3F35" stroke-width="2.5" stroke-linecap="round"
+              stroke-linejoin="round" />
+          </svg>
+        </span>
+      </div>
+    </section>
+
+    <!-- =========================================
+         CHAPTER 1 STORY CARD
+         ========================================= -->
+    <article class="storyCard storyCardPink revealOnScroll" id="chapter1Card">
+      <div class="storySketchBox">
+        <svg class="sketchSvg" viewBox="0 0 120 100" xmlns="http://www.w3.org/2000/svg" role="img"
+          aria-label="Sketch of sticky notes flying around">
+          <g filter="url(#handDrawnFilter)">
+            <rect x="14" y="20" width="38" height="36" rx="4" fill="#FFF9DB" class="sketchFill" />
+            <path d="M14 20 L52 20 L52 56 L14 56 Z" fill="none" stroke="#4A3F35" stroke-width="2.2"
+              stroke-linejoin="round" />
+            <path d="M21 31 L44 31 M21 39 L40 39 M21 47 L35 47" fill="none" stroke="#4A3F35" stroke-width="1.8"
+              stroke-linecap="round" />
+
+            <rect x="62" y="12" width="40" height="36" rx="4" fill="#E0D4F7" class="sketchFill" />
+            <path d="M62 12 L102 12 L102 48 L62 48 Z" fill="none" stroke="#4A3F35" stroke-width="2.2"
+              stroke-linejoin="round" />
+            <path d="M70 24 L93 24 M70 33 L88 33" fill="none" stroke="#4A3F35" stroke-width="1.8"
+              stroke-linecap="round" />
+
+            <rect x="38" y="52" width="44" height="36" rx="4" fill="#FFDAB9" class="sketchFill" />
+            <path d="M38 52 L82 52 L82 88 L38 88 Z" fill="none" stroke="#4A3F35" stroke-width="2.2"
+              stroke-linejoin="round" />
+            <path d="M46 65 L74 65 M46 74 L68 74" fill="none" stroke="#4A3F35" stroke-width="1.8"
+              stroke-linecap="round" />
+            <path d="M90 62 L92 72 M90 78 L90 80" fill="none" stroke="#4A3F35" stroke-width="2.2"
+              stroke-linecap="round" />
+          </g>
+        </svg>
+      </div>
+      <div class="storyCardContent">
+        <span class="chapterBadge">Chapter 1</span>
+        <h2 class="storyTitle">The notes spam</h2>
+        <p class="storyText">Remember when I used to spam random notes just to annoy you? You finally replied to one of
+          them and told me, "Tere notes ke wajah se meri feed ka bura haal hai". Naturally, my only reaction was to
+          spam your name on the notes instead.</p>
+      </div>
+    </article>
+
+    <!-- =========================================
+         INTERLUDE SKETCH 1: WATCHING STARS (V SHAPE)
+         ========================================= -->
+    <section class="interludeSection revealOnScroll" id="interludeStars">
+      <svg class="sketchSvg" viewBox="0 0 360 210" xmlns="http://www.w3.org/2000/svg" role="img"
+        aria-label="Sketch of the two friends lying in a V shape watching stars">
+        <g filter="url(#handDrawnFilter)">
+          <!-- Stars and shooting star trail -->
+          <path d="M62 38 L98 22" fill="none" stroke="#4A3F35" stroke-width="1.8" stroke-dasharray="4 4"
+            stroke-linecap="round" />
+          <path d="M104 20 L107 13 L110 20 L117 23 L110 26 L107 33 L104 26 L97 23 Z" fill="#FFDAB9"
+            class="sketchFill" />
+          <path d="M104 20 L107 13 L110 20 L117 23 L110 26 L107 33 L104 26 L97 23 Z" fill="none" stroke="#4A3F35"
+            stroke-width="1.8" stroke-linejoin="round" />
+
+          <path d="M250 28 L253 19 L256 28 L265 31 L256 34 L253 43 L250 34 L241 31 Z" fill="#F8C8DC"
+            class="sketchFill" />
+          <path d="M250 28 L253 19 L256 28 L265 31 L256 34 L253 43 L250 34 L241 31 Z" fill="none" stroke="#4A3F35"
+            stroke-width="1.8" stroke-linejoin="round" />
+
+          <path d="M306 48 L308 42 L310 48 L316 50 L310 52 L308 58 L306 52 L300 50 Z" fill="#C8F0E0"
+            class="sketchFill" />
+          <path d="M306 48 L308 42 L310 48 L316 50 L310 52 L308 58 L306 52 L300 50 Z" fill="none" stroke="#4A3F35"
+            stroke-width="1.8" stroke-linejoin="round" />
+
+          <!-- Girl on left side of V -->
+          <path d="M144 65 C132 54 128 66 138 76" fill="none" stroke="#4A3F35" stroke-width="2.2"
+            stroke-linecap="round" />
+          <circle cx="158" cy="78" r="19" fill="#FFF9DB" class="sketchFill" />
+          <circle cx="158" cy="78" r="19" fill="none" stroke="#4A3F35" stroke-width="2.4" />
+          <circle cx="152" cy="76" r="2.2" fill="#4A3F35" class="sketchFill" />
+          <circle cx="163" cy="77" r="2.2" fill="#4A3F35" class="sketchFill" />
+          <path d="M153 84 Q158 88 163 85" fill="none" stroke="#4A3F35" stroke-width="1.8" stroke-linecap="round" />
+          <path d="M148 95 L118 134 L135 145 L156 97" fill="#F8C8DC" class="sketchFill" />
+          <path d="M148 95 L118 134 L135 145 L156 97" fill="none" stroke="#4A3F35" stroke-width="2.4"
+            stroke-linejoin="round" />
+          <!-- Arm pointing up at the stars -->
+          <path d="M141 106 L124 76" fill="none" stroke="#4A3F35" stroke-width="2.2" stroke-linecap="round" />
+          <path d="M122 138 L92 182 L82 178" fill="none" stroke="#4A3F35" stroke-width="2.4" stroke-linecap="round"
+            stroke-linejoin="round" />
+          <path d="M132 144 L106 189 L96 186" fill="none" stroke="#4A3F35" stroke-width="2.4" stroke-linecap="round"
+            stroke-linejoin="round" />
+
+          <!-- Boy on right side of V -->
+          <path d="M192 60 L197 48 L204 59 L212 49 L214 62" fill="none" stroke="#4A3F35" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="201" cy="78" r="20" fill="#FFF9DB" class="sketchFill" />
+          <circle cx="201" cy="78" r="20" fill="none" stroke="#4A3F35" stroke-width="2.4" />
+          <circle cx="195" cy="76" r="2.2" fill="#4A3F35" class="sketchFill" />
+          <circle cx="207" cy="76" r="2.2" fill="#4A3F35" class="sketchFill" />
+          <path d="M196 85 Q202 89 207 84" fill="none" stroke="#4A3F35" stroke-width="1.8" stroke-linecap="round" />
+          <path d="M204 97 L232 148 L250 137 L214 94" fill="#C8F0E0" class="sketchFill" />
+          <path d="M204 97 L232 148 L250 137 L214 94" fill="none" stroke="#4A3F35" stroke-width="2.4"
+            stroke-linejoin="round" />
+          <path d="M220 105 L248 96" fill="none" stroke="#4A3F35" stroke-width="2.2" stroke-linecap="round" />
+          <path d="M234 147 L268 194 L279 190" fill="none" stroke="#4A3F35" stroke-width="2.4" stroke-linecap="round"
+            stroke-linejoin="round" />
+          <path d="M247 139 L284 185 L294 180" fill="none" stroke="#4A3F35" stroke-width="2.4" stroke-linecap="round"
+            stroke-linejoin="round" />
+        </g>
+      </svg>
+    </section>
+
+    <!-- =========================================
+         CHAPTER 2 STORY CARD
+         ========================================= -->
+    <article class="storyCard storyCardMint storyCardReversed revealOnScroll" id="chapter2Card">
+      <div class="storySketchBox">
+        <svg class="sketchSvg" viewBox="0 0 120 100" xmlns="http://www.w3.org/2000/svg" role="img"
+          aria-label="Sketch of two chat bubbles laughing">
+          <g filter="url(#handDrawnFilter)">
+            <path d="M14 18 Q14 12 22 12 L68 12 Q76 12 76 18 L76 42 Q76 48 68 48 L30 48 L18 58 L22 48 Q14 48 14 42 Z"
+              fill="#FFF9DB" class="sketchFill" />
+            <path d="M14 18 Q14 12 22 12 L68 12 Q76 12 76 18 L76 42 Q76 48 68 48 L30 48 L18 58 L22 48 Q14 48 14 42 Z"
+              fill="none" stroke="#4A3F35" stroke-width="2.2" stroke-linejoin="round" />
+            <path d="M28 28 Q33 23 38 28 M48 28 Q53 23 58 28 M34 36 Q43 43 52 36" fill="none" stroke="#4A3F35"
+              stroke-width="2" stroke-linecap="round" />
+
+            <path
+              d="M46 54 Q46 48 54 48 L98 48 Q106 48 106 54 L106 78 Q106 84 98 84 L96 92 L84 84 L54 84 Q46 84 46 78 Z"
+              fill="#F8C8DC" class="sketchFill" />
+            <path
+              d="M46 54 Q46 48 54 48 L98 48 Q106 48 106 54 L106 78 Q106 84 98 84 L96 92 L84 84 L54 84 Q46 84 46 78 Z"
+              fill="none" stroke="#4A3F35" stroke-width="2.2" stroke-linejoin="round" />
+            <path d="M62 66 L76 66 M84 62 L84 70 M80 66 L88 66" fill="none" stroke="#4A3F35" stroke-width="2"
+              stroke-linecap="round" />
+          </g>
+        </svg>
+      </div>
+      <div class="storyCardContent">
+        <span class="chapterBadge">Chapter 2</span>
+        <h2 class="storyTitle">The story that started everything</h2>
+        <p class="storyText">Remember when you posted that story saying "can someone match my freak and uff teri adaa with
+          me", and I replied "Nahh, I get weirder when I'm drunk." You just reacted with a laugh emoji at first. Then a
+          little while later you texted me "kya pata mai tumhara faida utha lu", and somehow that was the beginning of
+          us.</p>
+      </div>
+    </article>
+
+    <!-- =========================================
+         INTERLUDE SKETCH 2: EATING ICE CREAM
+         ========================================= -->
+    <section class="interludeSection revealOnScroll" id="interludeIceCream">
+      <svg class="sketchSvg" viewBox="0 0 340 210" xmlns="http://www.w3.org/2000/svg" role="img"
+        aria-label="Sketch of the two friends eating ice cream cones">
+        <g filter="url(#handDrawnFilter)">
+          <!-- Girl on left (shorter) -->
+          <path d="M84 62 C72 52 68 68 78 76" fill="none" stroke="#4A3F35" stroke-width="2.2" stroke-linecap="round" />
+          <path d="M114 62 C126 52 130 68 120 76" fill="none" stroke="#4A3F35" stroke-width="2.2"
+            stroke-linecap="round" />
+          <circle cx="99" cy="78" r="20" fill="#FFF9DB" class="sketchFill" />
+          <circle cx="99" cy="78" r="20" fill="none" stroke="#4A3F35" stroke-width="2.4" />
+          <circle cx="92" cy="75" r="2.2" fill="#4A3F35" class="sketchFill" />
+          <circle cx="105" cy="75" r="2.2" fill="#4A3F35" class="sketchFill" />
+          <path d="M93 84 Q99 90 105 84" fill="none" stroke="#4A3F35" stroke-width="2" stroke-linecap="round" />
+          <!-- Body -->
+          <path d="M88 98 L80 148 L118 148 L110 98 Z" fill="#F8C8DC" class="sketchFill" />
+          <path d="M88 98 L80 148 L118 148 L110 98 Z" fill="none" stroke="#4A3F35" stroke-width="2.4"
+            stroke-linejoin="round" />
+          <path d="M92 148 L92 184 L85 184 M106 148 L106 184 L113 184" fill="none" stroke="#4A3F35" stroke-width="2.4"
+            stroke-linecap="round" />
+          <!-- Arm holding big ice cream cone -->
+          <path d="M111 112 L136 104" fill="none" stroke="#4A3F35" stroke-width="2.2" stroke-linecap="round" />
+          <path d="M132 95 L148 95 L140 120 Z" fill="#FFDAB9" class="sketchFill" />
+          <path d="M132 95 L148 95 L140 120 Z" fill="none" stroke="#4A3F35" stroke-width="2.2"
+            stroke-linejoin="round" />
+          <circle cx="140" cy="87" r="10" fill="#E0D4F7" class="sketchFill" />
+          <circle cx="140" cy="87" r="10" fill="none" stroke="#4A3F35" stroke-width="2.2" />
+          <circle cx="140" cy="74" r="8" fill="#F8C8DC" class="sketchFill" />
+          <circle cx="140" cy="74" r="8" fill="none" stroke="#4A3F35" stroke-width="2.2" />
+
+          <!-- Boy on right (taller) -->
+          <path d="M214 40 L220 28 L228 40 L236 28 L240 42" fill="none" stroke="#4A3F35" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="228" cy="58" r="21" fill="#FFF9DB" class="sketchFill" />
+          <circle cx="228" cy="58" r="21" fill="none" stroke="#4A3F35" stroke-width="2.4" />
+          <circle cx="221" cy="56" r="2.2" fill="#4A3F35" class="sketchFill" />
+          <circle cx="235" cy="56" r="2.2" fill="#4A3F35" class="sketchFill" />
+          <path d="M222 65 Q228 70 235 64" fill="none" stroke="#4A3F35" stroke-width="2" stroke-linecap="round" />
+          <!-- Body -->
+          <path d="M214 79 L212 138 L244 138 L242 79 Z" fill="#C8F0E0" class="sketchFill" />
+          <path d="M214 79 L212 138 L244 138 L242 79 Z" fill="none" stroke="#4A3F35" stroke-width="2.4"
+            stroke-linejoin="round" />
+          <path d="M220 138 L220 184 L213 184 M236 138 L236 184 L243 184" fill="none" stroke="#4A3F35"
+            stroke-width="2.4" stroke-linecap="round" />
+          <!-- Arm holding cone -->
+          <path d="M213 94 L188 88" fill="none" stroke="#4A3F35" stroke-width="2.2" stroke-linecap="round" />
+          <path d="M178 82 L194 82 L186 108 Z" fill="#FFDAB9" class="sketchFill" />
+          <path d="M178 82 L194 82 L186 108 Z" fill="none" stroke="#4A3F35" stroke-width="2.2"
+            stroke-linejoin="round" />
+          <circle cx="186" cy="73" r="10" fill="#C8F0E0" class="sketchFill" />
+          <circle cx="186" cy="73" r="10" fill="none" stroke="#4A3F35" stroke-width="2.2" />
+          <!-- Tiny melting drip -->
+          <path d="M178 90 Q176 99 179 102 Q182 99 178 90 Z" fill="#C8F0E0" stroke="#4A3F35" stroke-width="1.6" />
+        </g>
+      </svg>
+    </section>
+
+    <!-- =========================================
+         CHAPTER 3 STORY CARD
+         ========================================= -->
+    <article class="storyCard storyCardLavender revealOnScroll" id="chapter3Card">
+      <div class="storySketchBox">
+        <svg class="sketchSvg" viewBox="0 0 120 100" xmlns="http://www.w3.org/2000/svg" role="img"
+          aria-label="Sketch of a calendar showing two days and a heart letter">
+          <g filter="url(#handDrawnFilter)">
+            <rect x="14" y="22" width="46" height="54" rx="6" fill="#FFF9DB" class="sketchFill" />
+            <path d="M14 22 L60 22 L60 76 L14 76 Z" fill="none" stroke="#4A3F35" stroke-width="2.2"
+              stroke-linejoin="round" />
+            <path d="M14 36 L60 36" fill="none" stroke="#4A3F35" stroke-width="2" />
+            <path d="M26 16 L26 26 M48 16 L48 26" fill="none" stroke="#4A3F35" stroke-width="2.2"
+              stroke-linecap="round" />
+            <path d="M30 48 Q37 42 42 48 Q42 54 31 64 L44 64" fill="none" stroke="#4A3F35" stroke-width="2.3"
+              stroke-linecap="round" stroke-linejoin="round" />
+
+            <!-- Heart envelope -->
+            <rect x="68" y="42" width="38" height="28" rx="4" fill="#F8C8DC" class="sketchFill" />
+            <path d="M68 42 L106 42 L106 70 L68 70 Z" fill="none" stroke="#4A3F35" stroke-width="2.2"
+              stroke-linejoin="round" />
+            <path d="M68 42 L87 58 L106 42" fill="none" stroke="#4A3F35" stroke-width="2" stroke-linejoin="round" />
+            <path d="M87 26 C87 22 81 21 81 26 C81 30 87 34 87 34 C87 34 93 30 93 26 C93 21 87 22 87 26 Z"
+              fill="#F8C8DC" stroke="#4A3F35" stroke-width="1.8" />
+          </g>
+        </svg>
+      </div>
+      <div class="storyCardContent">
+        <span class="chapterBadge">Chapter 3</span>
+        <h2 class="storyTitle">The senior who moved too fast</h2>
+        <p class="storyText">Remember when you told me about that random senior you had been talking to for all of two
+          days before he suddenly started dropping love letters in your DMs? We laughed so hard and asked, "Bhai 2 din
+          me kisi ko chat pe kaise pyaar ho sakta hai". In the end you actually ended up with him. I am genuinely happy
+          that you are happy, even if I sometimes miss having all your time just to annoy you all day long.</p>
+      </div>
+    </article>
+
+    <!-- =========================================
+         INTERLUDE SKETCH 3: WATCHING A MOVIE WITH POPCORN
+         ========================================= -->
+    <section class="interludeSection revealOnScroll" id="interludeMovie">
+      <svg class="sketchSvg" viewBox="0 0 340 210" xmlns="http://www.w3.org/2000/svg" role="img"
+        aria-label="Sketch of the two friends watching a small screen with popcorn">
+        <g filter="url(#handDrawnFilter)">
+          <!-- Small screen / laptop in front -->
+          <rect x="120" y="18" width="100" height="62" rx="6" fill="#E0D4F7" class="sketchFill" />
+          <path d="M120 18 L220 18 L220 80 L120 80 Z" fill="none" stroke="#4A3F35" stroke-width="2.4"
+            stroke-linejoin="round" />
+          <path d="M112 80 L228 80 L236 90 L104 90 Z" fill="#FFF9DB" stroke="#4A3F35" stroke-width="2.2"
+            stroke-linejoin="round" />
+          <!-- Little play triangle on screen -->
+          <path d="M164 39 L164 59 L181 49 Z" fill="#FFF9DB" stroke="#4A3F35" stroke-width="2"
+            stroke-linejoin="round" />
+
+          <!-- Girl on left -->
+          <circle cx="84" cy="126" r="19" fill="#FFF9DB" class="sketchFill" />
+          <circle cx="84" cy="126" r="19" fill="none" stroke="#4A3F35" stroke-width="2.4" />
+          <path d="M68 112 C58 104 54 118 64 126" fill="none" stroke="#4A3F35" stroke-width="2.2"
+            stroke-linecap="round" />
+          <circle cx="81" cy="123" r="2.2" fill="#4A3F35" class="sketchFill" />
+          <circle cx="92" cy="123" r="2.2" fill="#4A3F35" class="sketchFill" />
+          <path d="M82 132 Q87 136 92 132" fill="none" stroke="#4A3F35" stroke-width="1.8" stroke-linecap="round" />
+          <path d="M70 145 L64 185 L104 185 L98 145 Z" fill="#F8C8DC" class="sketchFill" />
+          <path d="M70 145 L64 185 L104 185 L98 145 Z" fill="none" stroke="#4A3F35" stroke-width="2.4"
+            stroke-linejoin="round" />
+          <path d="M98 156 L136 160" fill="none" stroke="#4A3F35" stroke-width="2.2" stroke-linecap="round" />
+
+          <!-- Popcorn bucket in the middle -->
+          <path d="M148 148 L192 148 L184 186 L156 186 Z" fill="#FFDAB9" class="sketchFill" />
+          <path d="M148 148 L192 148 L184 186 L156 186 Z" fill="none" stroke="#4A3F35" stroke-width="2.4"
+            stroke-linejoin="round" />
+          <path d="M161 148 L164 186 M179 148 L176 186" fill="none" stroke="#4A3F35" stroke-width="1.8" />
+          <!-- Fluffy popcorn puffs -->
+          <circle cx="158" cy="142" r="7" fill="#FFF9DB" stroke="#4A3F35" stroke-width="2" />
+          <circle cx="170" cy="138" r="8" fill="#FFF9DB" stroke="#4A3F35" stroke-width="2" />
+          <circle cx="182" cy="143" r="7" fill="#FFF9DB" stroke="#4A3F35" stroke-width="2" />
+
+          <!-- Boy on right -->
+          <path d="M242 98 L248 86 L256 97 L264 87 L268 100" fill="none" stroke="#4A3F35" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="255" cy="116" r="20" fill="#FFF9DB" class="sketchFill" />
+          <circle cx="255" cy="116" r="20" fill="none" stroke="#4A3F35" stroke-width="2.4" />
+          <circle cx="247" cy="114" r="2.2" fill="#4A3F35" class="sketchFill" />
+          <circle cx="259" cy="114" r="2.2" fill="#4A3F35" class="sketchFill" />
+          <path d="M246 123 Q252 128 259 123" fill="none" stroke="#4A3F35" stroke-width="1.8" stroke-linecap="round" />
+          <path d="M240 136 L236 185 L276 185 L270 136 Z" fill="#C8F0E0" class="sketchFill" />
+          <path d="M240 136 L236 185 L276 185 L270 136 Z" fill="none" stroke="#4A3F35" stroke-width="2.4"
+            stroke-linejoin="round" />
+          <path d="M240 152 L198 156" fill="none" stroke="#4A3F35" stroke-width="2.2" stroke-linecap="round" />
+        </g>
+      </svg>
+    </section>
+
+    <!-- =========================================
+         CHAPTER 4 STORY CARD
+         ========================================= -->
+    <article class="storyCard storyCardPeach storyCardReversed revealOnScroll" id="chapter4Card">
+      <div class="storySketchBox">
+        <svg class="sketchSvg" viewBox="0 0 120 100" xmlns="http://www.w3.org/2000/svg" role="img"
+          aria-label="Sketch of a ringing phone and a plate">
+          <g filter="url(#handDrawnFilter)">
+            <rect x="20" y="16" width="38" height="66" rx="8" fill="#FFF9DB" class="sketchFill" />
+            <path d="M20 16 L58 16 L58 82 L20 82 Z" fill="none" stroke="#4A3F35" stroke-width="2.2"
+              stroke-linejoin="round" />
+            <circle cx="39" cy="72" r="3" fill="#4A3F35" class="sketchFill" />
+            <path d="M30 25 L48 25" fill="none" stroke="#4A3F35" stroke-width="2" stroke-linecap="round" />
+            <!-- Sound rings -->
+            <path d="M12 34 Q7 44 12 54 M66 34 Q71 44 66 54" fill="none" stroke="#4A3F35" stroke-width="2"
+              stroke-linecap="round" />
+            <!-- Little plate -->
+            <ellipse cx="89" cy="68" rx="20" ry="12" fill="#C8F0E0" class="sketchFill" />
+            <ellipse cx="89" cy="68" rx="20" ry="12" fill="none" stroke="#4A3F35" stroke-width="2.2" />
+            <ellipse cx="89" cy="68" rx="11" ry="6" fill="none" stroke="#4A3F35" stroke-width="1.6" />
+          </g>
+        </svg>
+      </div>
+      <div class="storyCardContent">
+        <span class="chapterBadge">Chapter 4</span>
+        <h2 class="storyTitle">Call me anytime</h2>
+        <p class="storyText">Remember when you told me you don't like eating alone? I just want you to know that you can
+          call me whenever you feel like it. I'll never be too busy for you, even on the days when I keep a little too
+          busy.</p>
+      </div>
+    </article>
+
+    <!-- =========================================
+         INTERLUDE SKETCH 4: LISTENING TO MUSIC
+         ========================================= -->
+    <section class="interludeSection revealOnScroll" id="interludeMusic">
+      <svg class="sketchSvg" viewBox="0 0 340 210" xmlns="http://www.w3.org/2000/svg" role="img"
+        aria-label="Sketch of the two friends sharing earphones with music notes">
+        <g filter="url(#handDrawnFilter)">
+          <!-- Floating music notes -->
+          <path d="M98 44 L98 20 L118 16 L118 40" fill="none" stroke="#4A3F35" stroke-width="2.2" stroke-linecap="round"
+            stroke-linejoin="round" />
+          <circle cx="93" cy="45" r="5" fill="#F8C8DC" stroke="#4A3F35" stroke-width="2" />
+          <circle cx="113" cy="41" r="5" fill="#F8C8DC" stroke="#4A3F35" stroke-width="2" />
+
+          <path d="M236 42 L236 18 L248 22" fill="none" stroke="#4A3F35" stroke-width="2.2" stroke-linecap="round"
+            stroke-linejoin="round" />
+          <circle cx="231" cy="43" r="5" fill="#C8F0E0" stroke="#4A3F35" stroke-width="2" />
+
+          <path d="M170 30 L170 12 L180 15" fill="none" stroke="#4A3F35" stroke-width="2" stroke-linecap="round" />
+          <circle cx="166" cy="31" r="4" fill="#E0D4F7" stroke="#4A3F35" stroke-width="1.8" />
+
+          <!-- Girl on left -->
+          <path d="M92 78 C80 68 74 82 84 90" fill="none" stroke="#4A3F35" stroke-width="2.2" stroke-linecap="round" />
+          <circle cx="109" cy="92" r="20" fill="#FFF9DB" class="sketchFill" />
+          <circle cx="109" cy="92" r="20" fill="none" stroke="#4A3F35" stroke-width="2.4" />
+          <circle cx="103" cy="90" r="2.2" fill="#4A3F35" class="sketchFill" />
+          <circle cx="115" cy="90" r="2.2" fill="#4A3F35" class="sketchFill" />
+          <path d="M104 99 Q109 104 115 99" fill="none" stroke="#4A3F35" stroke-width="1.8" stroke-linecap="round" />
+          <path d="M95 112 L88 164 L130 164 L123 112 Z" fill="#F8C8DC" class="sketchFill" />
+          <path d="M95 112 L88 164 L130 164 L123 112 Z" fill="none" stroke="#4A3F35" stroke-width="2.4"
+            stroke-linejoin="round" />
+
+          <!-- Boy on right -->
+          <path d="M214 62 L220 50 L228 61 L236 51 L240 64" fill="none" stroke="#4A3F35" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="228" cy="80" r="21" fill="#FFF9DB" class="sketchFill" />
+          <circle cx="228" cy="80" r="21" fill="none" stroke="#4A3F35" stroke-width="2.4" />
+          <circle cx="221" cy="78" r="2.2" fill="#4A3F35" class="sketchFill" />
+          <circle cx="234" cy="78" r="2.2" fill="#4A3F35" class="sketchFill" />
+          <path d="M222 87 Q228 92 234 87" fill="none" stroke="#4A3F35" stroke-width="1.8" stroke-linecap="round" />
+          <path d="M214 101 L208 164 L248 164 L242 101 Z" fill="#C8F0E0" class="sketchFill" />
+          <path d="M214 101 L208 164 L248 164 L242 101 Z" fill="none" stroke="#4A3F35" stroke-width="2.4"
+            stroke-linejoin="round" />
+
+          <!-- Phone in the middle and earphone wires going to one ear each -->
+          <rect x="157" y="138" width="24" height="36" rx="5" fill="#E0D4F7" class="sketchFill" />
+          <path d="M157 138 L181 138 L181 174 L157 174 Z" fill="none" stroke="#4A3F35" stroke-width="2.2"
+            stroke-linejoin="round" />
+          <!-- Left earphone wire into girl's right ear -->
+          <path d="M166 138 Q148 118 128 95" fill="none" stroke="#4A3F35" stroke-width="2" stroke-linecap="round" />
+          <circle cx="128" cy="95" r="4" fill="#4A3F35" class="sketchFill" />
+          <!-- Right earphone wire into boy's left ear -->
+          <path d="M172 138 Q186 112 208 83" fill="none" stroke="#4A3F35" stroke-width="2" stroke-linecap="round" />
+          <circle cx="208" cy="83" r="4" fill="#4A3F35" class="sketchFill" />
+        </g>
+      </svg>
+    </section>
+
+    <!-- =========================================
+         CHAPTER 5 STORY CARD
+         ========================================= -->
+    <article class="storyCard storyCardPink revealOnScroll" id="chapter5Card">
+      <div class="storySketchBox">
+        <svg class="sketchSvg" viewBox="0 0 120 100" xmlns="http://www.w3.org/2000/svg" role="img"
+          aria-label="Sketch of a pizza slice and a wobbly wheel">
+          <g filter="url(#handDrawnFilter)">
+            <!-- Pizza slice -->
+            <path d="M20 26 L68 38 L34 68 Z" fill="#FFDAB9" class="sketchFill" />
+            <path d="M20 26 L68 38 L34 68 Z" fill="none" stroke="#4A3F35" stroke-width="2.2" stroke-linejoin="round" />
+            <path d="M18 32 Q25 22 36 28" fill="none" stroke="#4A3F35" stroke-width="3" stroke-linecap="round" />
+            <circle cx="38" cy="40" r="3.5" fill="#F8C8DC" stroke="#4A3F35" stroke-width="1.6" />
+            <circle cx="48" cy="46" r="3" fill="#F8C8DC" stroke="#4A3F35" stroke-width="1.6" />
+            <!-- Comic crash zigzag and wheel -->
+            <circle cx="84" cy="64" r="14" fill="none" stroke="#4A3F35" stroke-width="2.4" />
+            <circle cx="84" cy="64" r="5" fill="none" stroke="#4A3F35" stroke-width="1.8" />
+            <path d="M74 22 L82 32 L92 20 L94 34 L106 30" fill="none" stroke="#4A3F35" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" />
+          </g>
+        </svg>
+      </div>
+      <div class="storyCardContent">
+        <span class="chapterBadge">Chapter 5</span>
+        <h2 class="storyTitle">The delivery guy did it</h2>
+        <p class="storyText">Remember when you and your boyfriend fell off his motorcycle because a Domino's delivery driver
+          took a sudden turn? Obviously it was completely the delivery guy's fault.</p>
+      </div>
+    </article>
+
+    <!-- =========================================
+         INTERLUDE SKETCH 5: SENDING LETTERS
+         ========================================= -->
+    <section class="interludeSection revealOnScroll" id="interludeLetters">
+      <svg class="sketchSvg" viewBox="0 0 340 210" xmlns="http://www.w3.org/2000/svg" role="img"
+        aria-label="Sketch of sending letters with an envelope and a heart stamp">
+        <g filter="url(#handDrawnFilter)">
+          <!-- Big floating envelope with heart stamp -->
+          <rect x="92" y="34" width="156" height="96" rx="10" fill="#FFF9DB" class="sketchFill" />
+          <path d="M92 34 L248 34 L248 130 L92 130 Z" fill="none" stroke="#4A3F35" stroke-width="2.6"
+            stroke-linejoin="round" />
+          <path d="M92 34 L170 88 L248 34" fill="none" stroke="#4A3F35" stroke-width="2.4" stroke-linejoin="round" />
+          <path d="M92 130 L144 76 M248 130 L196 76" fill="none" stroke="#4A3F35" stroke-width="2"
+            stroke-linecap="round" />
+
+          <!-- Postage stamp in top right corner of envelope -->
+          <rect x="206" y="44" width="30" height="32" rx="3" fill="#F8C8DC" class="sketchFill" />
+          <path d="M206 44 L236 44 L236 76 L206 76 Z" fill="none" stroke="#4A3F35" stroke-width="2"
+            stroke-dasharray="3 2" />
+          <!-- Heart inside stamp -->
+          <path d="M221 56 C221 52 214 51 214 56 C214 61 221 66 221 66 C221 66 228 61 228 56 C228 51 221 52 221 56 Z"
+            fill="#FFF9DB" stroke="#4A3F35" stroke-width="1.8" stroke-linejoin="round" />
+
+          <!-- Swooshing paper trail and mini heads cheering below -->
+          <path d="M40 120 Q62 110 82 116" fill="none" stroke="#4A3F35" stroke-width="2" stroke-dasharray="5 5"
+            stroke-linecap="round" />
+          <path d="M258 116 Q278 110 300 120" fill="none" stroke="#4A3F35" stroke-width="2" stroke-dasharray="5 5"
+            stroke-linecap="round" />
+
+          <!-- Little friend heads peeking at the bottom -->
+          <circle cx="116" cy="172" r="16" fill="#F8C8DC" class="sketchFill" />
+          <circle cx="116" cy="172" r="16" fill="none" stroke="#4A3F35" stroke-width="2.2" />
+          <circle cx="111" cy="170" r="2" fill="#4A3F35" class="sketchFill" />
+          <circle cx="121" cy="170" r="2" fill="#4A3F35" class="sketchFill" />
+          <path d="M111 177 Q116 181 121 177" fill="none" stroke="#4A3F35" stroke-width="1.8" stroke-linecap="round" />
+
+          <circle cx="224" cy="172" r="17" fill="#C8F0E0" class="sketchFill" />
+          <circle cx="224" cy="172" r="17" fill="none" stroke="#4A3F35" stroke-width="2.2" />
+          <circle cx="218" cy="170" r="2" fill="#4A3F35" class="sketchFill" />
+          <circle cx="230" cy="170" r="2" fill="#4A3F35" class="sketchFill" />
+          <path d="M218 177 Q224 181 230 177" fill="none" stroke="#4A3F35" stroke-width="1.8" stroke-linecap="round" />
+        </g>
+      </svg>
+    </section>
+
+    <!-- =========================================
+         CHAPTER 6 STORY CARD
+         ========================================= -->
+    <article class="storyCard storyCardMint storyCardReversed revealOnScroll" id="chapter6Card">
+      <div class="storySketchBox">
+        <svg class="sketchSvg" viewBox="0 0 120 100" xmlns="http://www.w3.org/2000/svg" role="img"
+          aria-label="Sketch of a sprout bowl and a chicken drumstick">
+          <g filter="url(#handDrawnFilter)">
+            <!-- Little salad bowl -->
+            <path d="M14 54 Q34 80 54 54 Z" fill="#C8F0E0" class="sketchFill" />
+            <path d="M14 54 Q34 80 54 54 Z" fill="none" stroke="#4A3F35" stroke-width="2.2" stroke-linejoin="round" />
+            <path d="M34 54 L34 38 M34 44 Q24 38 25 32 Q34 34 34 44 M34 44 Q44 38 43 32 Q34 34 34 44" fill="none"
+              stroke="#4A3F35" stroke-width="2" stroke-linecap="round" />
+
+            <!-- Chicken drumstick -->
+            <path d="M76 28 C94 20 108 38 92 52 L74 66 L64 56 Z" fill="#FFDAB9" class="sketchFill" />
+            <path d="M76 28 C94 20 108 38 92 52 L74 66 L64 56 Z" fill="none" stroke="#4A3F35" stroke-width="2.2"
+              stroke-linejoin="round" />
+            <path d="M68 62 L58 72 C54 74 58 80 62 76 C64 80 70 78 68 74 L74 66" fill="none" stroke="#4A3F35"
+              stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          </g>
+        </svg>
+      </div>
+      <div class="storyCardContent">
+        <span class="chapterBadge">Chapter 6</span>
+        <h2 class="storyTitle">The chicken that broke my streak</h2>
+        <p class="storyText">Remember when I stopped eating nonveg last year because a girl I liked was a vegetarian? She
+          did not see me the same way, but I still stayed nonveg free for months until her birthday, when she sent me
+          money for her treat. That was how I ended up eating chicken again after about two months.</p>
+      </div>
+    </article>
+
+    <!-- =========================================
+         INTERLUDE SKETCH 6: EATING PIZZA ON A SCOOTER
+         ========================================= -->
+    <section class="interludeSection revealOnScroll" id="interludeScooter">
+      <svg class="sketchSvg" viewBox="0 0 360 210" xmlns="http://www.w3.org/2000/svg" role="img"
+        aria-label="Sketch of the two friends eating pizza on a scooter">
+        <g filter="url(#handDrawnFilter)">
+          <!-- Road line and speed lines -->
+          <path d="M34 176 L326 176" fill="none" stroke="#4A3F35" stroke-width="2.2" stroke-linecap="round" />
+          <path d="M38 118 L72 118 M28 134 L66 134" fill="none" stroke="#4A3F35" stroke-width="2"
+            stroke-linecap="round" />
+
+          <!-- Scooter wheels -->
+          <circle cx="114" cy="154" r="21" fill="#E0D4F7" class="sketchFill" />
+          <circle cx="114" cy="154" r="21" fill="none" stroke="#4A3F35" stroke-width="2.6" />
+          <circle cx="114" cy="154" r="7" fill="none" stroke="#4A3F35" stroke-width="2" />
+
+          <circle cx="248" cy="154" r="21" fill="#E0D4F7" class="sketchFill" />
+          <circle cx="248" cy="154" r="21" fill="none" stroke="#4A3F35" stroke-width="2.6" />
+          <circle cx="248" cy="154" r="7" fill="none" stroke="#4A3F35" stroke-width="2" />
+
+          <!-- Scooter body and handlebar -->
+          <path d="M104 146 Q142 120 198 136 L226 136 L246 148 L224 154 L126 154 Z" fill="#FFDAB9" class="sketchFill" />
+          <path d="M104 146 Q142 120 198 136 L226 136 L246 148 L224 154 L126 154 Z" fill="none" stroke="#4A3F35"
+            stroke-width="2.5" stroke-linejoin="round" />
+          <path d="M224 136 L216 86 L204 84" fill="none" stroke="#4A3F35" stroke-width="2.6" stroke-linecap="round"
+            stroke-linejoin="round" />
+
+          <!-- Girl riding in front with pizza slice -->
+          <circle cx="192" cy="64" r="16" fill="#FFF9DB" class="sketchFill" />
+          <circle cx="192" cy="64" r="16" fill="none" stroke="#4A3F35" stroke-width="2.4" />
+          <path d="M178 55 C166 48 164 62 174 68" fill="none" stroke="#4A3F35" stroke-width="2.2"
+            stroke-linecap="round" />
+          <circle cx="196" cy="62" r="2" fill="#4A3F35" class="sketchFill" />
+          <path d="M192 70 Q198 73 202 68" fill="none" stroke="#4A3F35" stroke-width="1.8" stroke-linecap="round" />
+          <path d="M184 80 L178 122 L202 122 L198 80 Z" fill="#F8C8DC" class="sketchFill" />
+          <path d="M184 80 L178 122 L202 122 L198 80 Z" fill="none" stroke="#4A3F35" stroke-width="2.3"
+            stroke-linejoin="round" />
+          <path d="M198 92 L216 86" fill="none" stroke="#4A3F35" stroke-width="2.2" stroke-linecap="round" />
+
+          <!-- Boy sitting behind holding giant pizza slice -->
+          <path d="M132 42 L138 30 L145 41 L152 32 L154 44" fill="none" stroke="#4A3F35" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="144" cy="58" r="17" fill="#FFF9DB" class="sketchFill" />
+          <circle cx="144" cy="58" r="17" fill="none" stroke="#4A3F35" stroke-width="2.4" />
+          <circle cx="149" cy="56" r="2" fill="#4A3F35" class="sketchFill" />
+          <path d="M144 64 Q150 68 155 63" fill="none" stroke="#4A3F35" stroke-width="1.8" stroke-linecap="round" />
+          <path d="M132 75 L126 122 L156 122 L152 75 Z" fill="#C8F0E0" class="sketchFill" />
+          <path d="M132 75 L126 122 L156 122 L152 75 Z" fill="none" stroke="#4A3F35" stroke-width="2.3"
+            stroke-linejoin="round" />
+          <!-- Arm holding pizza slice high -->
+          <path d="M132 88 L104 74" fill="none" stroke="#4A3F35" stroke-width="2.2" stroke-linecap="round" />
+          <path d="M84 56 L112 68 L94 84 Z" fill="#FFDAB9" class="sketchFill" />
+          <path d="M84 56 L112 68 L94 84 Z" fill="none" stroke="#4A3F35" stroke-width="2.2" stroke-linejoin="round" />
+          <circle cx="96" cy="70" r="2.5" fill="#F8C8DC" stroke="#4A3F35" stroke-width="1.4" />
+        </g>
+      </svg>
+    </section>
+
+    <!-- =========================================
+         CHAPTER 7 STORY CARD
+         ========================================= -->
+    <article class="storyCard storyCardLavender revealOnScroll" id="chapter7Card">
+      <div class="storySketchBox">
+        <svg class="sketchSvg" viewBox="0 0 120 100" xmlns="http://www.w3.org/2000/svg" role="img"
+          aria-label="Sketch of two friends connected by a swirly line of stories">
+          <g filter="url(#handDrawnFilter)">
+            <circle cx="28" cy="58" r="14" fill="#F8C8DC" class="sketchFill" />
+            <circle cx="28" cy="58" r="14" fill="none" stroke="#4A3F35" stroke-width="2.2" />
+            <circle cx="24" cy="56" r="1.8" fill="#4A3F35" class="sketchFill" />
+            <circle cx="32" cy="56" r="1.8" fill="#4A3F35" class="sketchFill" />
+
+            <circle cx="92" cy="58" r="14" fill="#C8F0E0" class="sketchFill" />
+            <circle cx="92" cy="58" r="14" fill="none" stroke="#4A3F35" stroke-width="2.2" />
+            <circle cx="88" cy="56" r="1.8" fill="#4A3F35" class="sketchFill" />
+            <circle cx="96" cy="56" r="1.8" fill="#4A3F35" class="sketchFill" />
+
+            <!-- Chaotic shared story squiggle -->
+            <path d="M36 42 C42 18 60 40 60 24 C60 12 78 36 84 42" fill="none" stroke="#4A3F35" stroke-width="2.2"
+              stroke-linecap="round" />
+            <path d="M44 74 Q60 88 76 74" fill="none" stroke="#4A3F35" stroke-width="2" stroke-dasharray="3 4"
+              stroke-linecap="round" />
+          </g>
+        </svg>
+      </div>
+      <div class="storyCardContent">
+        <span class="chapterBadge">Chapter 7</span>
+        <h2 class="storyTitle">I tell you everything</h2>
+        <p class="storyText">You know I tell you everything that happens in my life, right? All the chaos, all the
+          tragedy, the good news, and the bad news. These days neither of us seems to have enough time for all of it,
+          but I still want you to know that you are always the person I tell everything to.</p>
+      </div>
+    </article>
+
+    <!-- =========================================
+         INTERLUDE SKETCH 7: SITTING ALONE WITH A PHONE
+         ========================================= -->
+    <section class="interludeSection revealOnScroll" id="interludePhone">
+      <svg class="sketchSvg" viewBox="0 0 340 210" xmlns="http://www.w3.org/2000/svg" role="img"
+        aria-label="Sketch of sitting alone at a dinner table with a phone">
+        <g filter="url(#handDrawnFilter)">
+          <!-- Table -->
+          <path d="M68 144 L272 144" fill="none" stroke="#4A3F35" stroke-width="2.6" stroke-linecap="round" />
+          <path d="M92 144 L92 190 M248 144 L248 190" fill="none" stroke="#4A3F35" stroke-width="2.5"
+            stroke-linecap="round" />
+
+          <!-- Plate on table -->
+          <ellipse cx="204" cy="138" rx="30" ry="9" fill="#C8F0E0" class="sketchFill" />
+          <ellipse cx="204" cy="138" rx="30" ry="9" fill="none" stroke="#4A3F35" stroke-width="2.2" />
+
+          <!-- Girl sitting on chair on the left -->
+          <path d="M104 114 L104 188 M104 156 L138 156 L138 188" fill="none" stroke="#4A3F35" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M102 68 C90 60 88 76 98 82" fill="none" stroke="#4A3F35" stroke-width="2.2" stroke-linecap="round" />
+          <circle cx="118" cy="78" r="19" fill="#FFF9DB" class="sketchFill" />
+          <circle cx="118" cy="78" r="19" fill="none" stroke="#4A3F35" stroke-width="2.4" />
+          <circle cx="115" cy="76" r="2.2" fill="#4A3F35" class="sketchFill" />
+          <circle cx="126" cy="76" r="2.2" fill="#4A3F35" class="sketchFill" />
+          <path d="M116 85 Q122 88 127 84" fill="none" stroke="#4A3F35" stroke-width="1.8" stroke-linecap="round" />
+
+          <path d="M108 97 L106 144 L134 144 L130 97 Z" fill="#F8C8DC" class="sketchFill" />
+          <path d="M108 97 L106 144 L134 144 L130 97 Z" fill="none" stroke="#4A3F35" stroke-width="2.4"
+            stroke-linejoin="round" />
+
+          <!-- Arms holding glowing phone -->
+          <path d="M130 112 L156 112" fill="none" stroke="#4A3F35" stroke-width="2.3" stroke-linecap="round" />
+          <rect x="154" y="92" width="18" height="30" rx="4" fill="#E0D4F7" class="sketchFill" />
+          <path d="M154 92 L172 92 L172 122 L154 122 Z" fill="none" stroke="#4A3F35" stroke-width="2.2"
+            stroke-linejoin="round" />
+
+          <!-- Ringing / call bubble coming from the phone -->
+          <path d="M180 86 Q192 78 186 68" fill="none" stroke="#4A3F35" stroke-width="2" stroke-linecap="round" />
+          <path d="M192 66 Q192 40 226 40 Q258 40 258 62 Q258 84 226 84 L208 84 L196 92 L202 80 Q192 76 192 66 Z"
+            fill="#FFF9DB" class="sketchFill" />
+          <path d="M192 66 Q192 40 226 40 Q258 40 258 62 Q258 84 226 84 L208 84 L196 92 L202 80 Q192 76 192 66 Z"
+            fill="none" stroke="#4A3F35" stroke-width="2.2" stroke-linejoin="round" />
+          <!-- Tiny heart inside call bubble -->
+          <path d="M225 57 C225 52 218 51 218 57 C218 62 225 68 225 68 C225 68 232 62 232 57 C232 51 225 52 225 57 Z"
+            fill="#F8C8DC" stroke="#4A3F35" stroke-width="1.8" />
+        </g>
+      </svg>
+    </section>
+
+    <!-- =========================================
+         CHAPTER 8 STORY CARD
+         ========================================= -->
+    <article class="storyCard storyCardPeach revealOnScroll" id="chapter8Card">
+      <div class="storySketchBox">
+        <svg class="sketchSvg" viewBox="0 0 120 100" xmlns="http://www.w3.org/2000/svg" role="img"
+          aria-label="Sketch of a cherished letter and a backpack">
+          <g filter="url(#handDrawnFilter)">
+            <!-- Letter -->
+            <rect x="14" y="22" width="46" height="58" rx="4" fill="#FFF9DB" class="sketchFill" />
+            <path d="M14 22 L60 22 L60 80 L14 80 Z" fill="none" stroke="#4A3F35" stroke-width="2.2"
+              stroke-linejoin="round" />
+            <path d="M22 34 L50 34 M22 44 L48 44 M22 54 L44 54" fill="none" stroke="#4A3F35" stroke-width="1.8"
+              stroke-linecap="round" />
+            <path d="M37 64 C37 60 32 59 32 64 C32 67 37 71 37 71 C37 71 42 67 42 64 C42 59 37 60 37 64 Z"
+              fill="#F8C8DC" stroke="#4A3F35" stroke-width="1.6" />
+
+            <!-- Little backpack outline -->
+            <rect x="70" y="34" width="36" height="44" rx="10" fill="#E0D4F7" class="sketchFill" />
+            <path d="M70 44 Q70 34 88 34 Q106 34 106 44 L106 78 L70 78 Z" fill="none" stroke="#4A3F35"
+              stroke-width="2.2" stroke-linejoin="round" />
+            <path d="M80 34 Q88 22 96 34" fill="none" stroke="#4A3F35" stroke-width="2" stroke-linecap="round" />
+            <rect x="77" y="54" width="22" height="16" rx="4" fill="none" stroke="#4A3F35" stroke-width="1.8" />
+          </g>
+        </svg>
+      </div>
+      <div class="storyCardContent">
+        <span class="chapterBadge">Chapter 8</span>
+        <h2 class="storyTitle">The letter I lost</h2>
+        <p class="storyText">Remember when I had that assignment to send a letter to a friend and get a reply, and I sent
+          mine to you? When your reply finally arrived, I read it over and over, crying and smiling ear to ear at the
+          exact same time. I used to pull that letter out and read it from time to time, and it still hurts that I lost
+          it when my backpack got stolen this past September.</p>
+      </div>
+    </article>
+
+    <!-- =========================================
+         SECTION 4: SINCERE CLOSING SECTION
+         Final V shape night sky sketch with cake and single candle,
+         birthday wish, signature, and interactive buttons.
+         ========================================= -->
+    <section class="closingSection revealOnScroll" id="closingSection">
+      <div class="closingSketchWrap">
+        <svg class="sketchSvg" viewBox="0 0 420 260" xmlns="http://www.w3.org/2000/svg" role="img"
+          aria-label="Final sketch of the two friends lying in a V shape under a night sky with a birthday cake and a single candle">
+          <g filter="url(#handDrawnFilter)">
+            <!-- Night sky arc and sparkles -->
+            <path class="sketchFill" d="M26 78 Q210 12 394 78 L394 22 Q210 -8 26 22 Z" fill="#E0D4F7" opacity="0.55" />
+
+            <path d="M56 38 L59 29 L62 38 L71 41 L62 44 L59 53 L56 44 L47 41 Z" fill="#FFDAB9" class="sketchFill" />
+            <path d="M56 38 L59 29 L62 38 L71 41 L62 44 L59 53 L56 44 L47 41 Z" fill="none" stroke="#4A3F35"
+              stroke-width="1.8" stroke-linejoin="round" />
+
+            <path d="M162 22 L165 14 L168 22 L176 25 L168 28 L165 36 L162 28 L154 25 Z" fill="#F8C8DC"
+              class="sketchFill" />
+            <path d="M162 22 L165 14 L168 22 L176 25 L168 28 L165 36 L162 28 L154 25 Z" fill="none" stroke="#4A3F35"
+              stroke-width="1.8" stroke-linejoin="round" />
+
+            <path d="M276 26 L279 18 L282 26 L290 29 L282 32 L279 40 L276 32 L268 29 Z" fill="#C8F0E0"
+              class="sketchFill" />
+            <path d="M276 26 L279 18 L282 26 L290 29 L282 32 L279 40 L276 32 L268 29 Z" fill="none" stroke="#4A3F35"
+              stroke-width="1.8" stroke-linejoin="round" />
+
+            <path d="M360 44 C350 40 348 58 360 60 C346 66 340 48 348 36 C352 32 358 36 360 44 Z" fill="#FFDAB9"
+              class="sketchFill" />
+            <path d="M360 44 C350 40 348 58 360 60 C346 66 340 48 348 36 C352 32 358 36 360 44 Z" fill="none"
+              stroke="#4A3F35" stroke-width="2" stroke-linecap="round" />
+
+            <!-- Girl lying on left of V -->
+            <path d="M172 78 C160 66 154 78 164 90" fill="none" stroke="#4A3F35" stroke-width="2.4"
+              stroke-linecap="round" />
+            <circle cx="186" cy="92" r="21" fill="#FFF9DB" class="sketchFill" />
+            <circle cx="186" cy="92" r="21" fill="none" stroke="#4A3F35" stroke-width="2.5" />
+            <circle cx="180" cy="89" r="2.3" fill="#4A3F35" class="sketchFill" />
+            <circle cx="192" cy="91" r="2.3" fill="#4A3F35" class="sketchFill" />
+            <path d="M181 98 Q186 103 192 99" fill="none" stroke="#4A3F35" stroke-width="2" stroke-linecap="round" />
+            <path d="M174 111 L142 156 L160 168 L182 114" fill="#F8C8DC" class="sketchFill" />
+            <path d="M174 111 L142 156 L160 168 L182 114" fill="none" stroke="#4A3F35" stroke-width="2.5"
+              stroke-linejoin="round" />
+            <path d="M167 123 L138 118" fill="none" stroke="#4A3F35" stroke-width="2.3" stroke-linecap="round" />
+            <path d="M145 160 L114 210 L103 206" fill="none" stroke="#4A3F35" stroke-width="2.5" stroke-linecap="round"
+              stroke-linejoin="round" />
+            <path d="M156 167 L128 219 L117 217" fill="none" stroke="#4A3F35" stroke-width="2.5" stroke-linecap="round"
+              stroke-linejoin="round" />
+
+            <!-- Taller boy lying on right of V -->
+            <path d="M222 72 L228 58 L236 70 L246 58 L248 74" fill="none" stroke="#4A3F35" stroke-width="2.4"
+              stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="234" cy="92" r="22" fill="#FFF9DB" class="sketchFill" />
+            <circle cx="234" cy="92" r="22" fill="none" stroke="#4A3F35" stroke-width="2.5" />
+            <circle cx="227" cy="90" r="2.3" fill="#4A3F35" class="sketchFill" />
+            <circle cx="241" cy="89" r="2.3" fill="#4A3F35" class="sketchFill" />
+            <path d="M228 99 Q235 104 242 98" fill="none" stroke="#4A3F35" stroke-width="2" stroke-linecap="round" />
+            <path d="M238 114 L268 172 L288 160 L249 111" fill="#C8F0E0" class="sketchFill" />
+            <path d="M238 114 L268 172 L288 160 L249 111" fill="none" stroke="#4A3F35" stroke-width="2.5"
+              stroke-linejoin="round" />
+            <path d="M254 121 L286 112" fill="none" stroke="#4A3F35" stroke-width="2.3" stroke-linecap="round" />
+            <path d="M270 171 L306 232 L318 228" fill="none" stroke="#4A3F35" stroke-width="2.5" stroke-linecap="round"
+              stroke-linejoin="round" />
+            <path d="M284 163 L325 221 L336 216" fill="none" stroke="#4A3F35" stroke-width="2.5" stroke-linecap="round"
+              stroke-linejoin="round" />
+
+            <!-- Birthday cake with a single candle between them -->
+            <ellipse cx="210" cy="232" rx="44" ry="8" fill="#FFF9DB" stroke="#4A3F35" stroke-width="2.2" />
+            <rect x="178" y="196" width="64" height="34" rx="6" fill="#F8C8DC" class="sketchFill" />
+            <path d="M178 196 L242 196 L242 230 L178 230 Z" fill="none" stroke="#4A3F35" stroke-width="2.4"
+              stroke-linejoin="round" />
+            <!-- Frosting waves -->
+            <path d="M178 208 Q189 216 199 208 Q210 216 221 208 Q232 216 242 208" fill="none" stroke="#4A3F35"
+              stroke-width="2" stroke-linecap="round" />
+            <!-- Single candle -->
+            <rect x="206" y="174" width="8" height="22" rx="2" fill="#C8F0E0" class="sketchFill" />
+            <path d="M206 174 L214 174 L214 196 L206 196 Z" fill="none" stroke="#4A3F35" stroke-width="2.2"
+              stroke-linejoin="round" />
+            <!-- Candle flame -->
+            <path class="candleFlame sketchFill" d="M210 156 C216 164 215 172 210 172 C205 172 204 164 210 156 Z"
+              fill="#FFDAB9" />
+            <path class="candleFlame" d="M210 156 C216 164 215 172 210 172 C205 172 204 164 210 156 Z" fill="none"
+              stroke="#4A3F35" stroke-width="2" stroke-linejoin="round" />
+          </g>
+        </svg>
+      </div>
+
+      <!-- Sincere Birthday Wish Card -->
+      <div class="wishCard">
+        <p class="wishText">Happy birthday to the most pocket sized person I know. Measuring you is basically a game of
+          finding you under the table. Another year older, and somehow you are still the only person who can make me
+          laugh this hard while I'm the one who looks like the grown up. Thank you for every late night, every chaotic
+          message, and every time you scoleded me to show me the way. I care about you the way I care about my little sister, and I respect
+          you the way I'd respect an elder sister. I love you to the moon and back. Happy birthday.</p>
+        <p class="signatureText">Once your bestfriend, Forever your brother</p>
+        <p class="psText">P.S. I do hope to see you sometime soon, but you vanish like smoke the moment I ask you to meet me</p>
+      </div>
+
+      <!-- Interactive Buttons -->
+      <div class="buttonRow">
+        <button type="button" class="actionButton replayButton" id="replayButton">Replay the sketches</button>
+        <button type="button" class="actionButton wishButton" id="wishButton">Make a wish</button>
+      </div>
+
+      <!-- Hidden speech bubble revealed by "Make a wish" -->
+      <div class="wishBubbleWrap">
+        <div class="wishBubble" id="wishBubble" role="status" aria-live="polite">
+          Make a wish and I'll tell you the secret later
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- External JavaScript -->
+  <script src="script.js"></script>
+</body>
+
+</html>

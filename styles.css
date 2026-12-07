@@ -1,0 +1,541 @@
+/* =========================================
+   1. BASE PAGE STYLES AND COLOR PALETTE
+   Edit these colors if you want to tweak the theme.
+   ========================================= */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #FFF9DB;
+  color: #4A3F35;
+  font-family: "Patrick Hand", "Comic Sans MS", cursive, sans-serif;
+  font-size: 19px;
+  line-height: 1.65;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* =========================================
+   2. BACKGROUND PARALLAX STARS AND SCROLL SPARKLE
+   ========================================= */
+.parallaxBg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.parallaxLayer {
+  position: absolute;
+  top: -10%;
+  left: 0;
+  width: 100%;
+  height: 140%;
+  will-change: transform;
+}
+
+.bgStar {
+  position: absolute;
+  opacity: 0.45;
+}
+
+.scrollTrackerStar {
+  position: fixed;
+  right: 14px;
+  top: 12vh;
+  width: 28px;
+  height: 28px;
+  pointer-events: none;
+  z-index: 20;
+  opacity: 0.85;
+  will-change: transform;
+}
+
+@media (max-width: 520px) {
+  .scrollTrackerStar {
+    right: 6px;
+    width: 22px;
+    height: 22px;
+    opacity: 0.65;
+  }
+}
+
+/* =========================================
+   3. MAIN CENTERED LAYOUT COLUMN
+   16px side gutter on phones, generous vertical spacing.
+   ========================================= */
+.pageContainer {
+  position: relative;
+  z-index: 1;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 24px 16px 80px 16px;
+}
+
+/* =========================================
+   4. OPENING HERO SECTION
+   ========================================= */
+.heroSection {
+  min-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 32px 8px 40px 8px;
+}
+
+.heroTitle {
+  font-size: clamp(2.5rem, 7vw, 3.8rem);
+  line-height: 1.1;
+  margin: 0 0 12px 0;
+  color: #4A3F35;
+  letter-spacing: 0.5px;
+}
+
+.heroSubtitle {
+  font-size: clamp(1.15rem, 3.2vw, 1.45rem);
+  margin: 0 0 28px 0;
+  max-width: 520px;
+  color: #6B5B4E;
+}
+
+.heroSketchWrap {
+  width: 100%;
+  max-width: 440px;
+  margin: 8px auto 28px auto;
+  background-color: rgba(255, 255, 255, 0.45);
+  border: 2.5px dashed #E0D4F7;
+  border-radius: 28px;
+  padding: 16px 12px;
+}
+
+.scrollHint {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  font-size: 1rem;
+  color: #7A695B;
+  margin-top: 8px;
+}
+
+.scrollArrow {
+  display: inline-block;
+  animation: gentleBounce 1.8s infinite ease-in-out;
+}
+
+@keyframes gentleBounce {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(8px);
+  }
+}
+
+/* =========================================
+   5. STORY CARDS AND INTERLUDE SKETCHES
+   ========================================= */
+.storyCard {
+  border-radius: 24px;
+  padding: 24px 22px;
+  margin: 44px 0;
+  border: 2.5px solid #4A3F35;
+  box-shadow: 5px 6px 0px rgba(74, 63, 53, 0.14);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+/* Soft pastel card background variations */
+.storyCardPink {
+  background-color: #FDE5EF;
+}
+
+.storyCardMint {
+  background-color: #E3F9F0;
+}
+
+.storyCardLavender {
+  background-color: #EFE9FC;
+}
+
+.storyCardPeach {
+  background-color: #FFECDB;
+}
+
+.storyCardContent {
+  flex: 1;
+  width: 100%;
+}
+
+.chapterBadge {
+  display: inline-block;
+  padding: 3px 14px;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  border: 2px solid #4A3F35;
+  margin-bottom: 10px;
+  background-color: #FFF9DB;
+}
+
+.storyCardPink .chapterBadge {
+  background-color: #F8C8DC;
+}
+
+.storyCardMint .chapterBadge {
+  background-color: #C8F0E0;
+}
+
+.storyCardLavender .chapterBadge {
+  background-color: #E0D4F7;
+}
+
+.storyCardPeach .chapterBadge {
+  background-color: #FFDAB9;
+}
+
+.storyTitle {
+  font-size: 1.55rem;
+  line-height: 1.25;
+  margin: 0 0 10px 0;
+  color: #4A3F35;
+}
+
+.storyText {
+  margin: 0;
+  font-size: 1.12rem;
+  color: #4A3F35;
+}
+
+.storySketchBox {
+  width: 130px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(255, 249, 219, 0.7);
+  border-radius: 18px;
+  padding: 8px;
+  border: 2px dashed rgba(74, 63, 53, 0.35);
+}
+
+/* Side by side card layout on tablets and desktops */
+@media (min-width: 600px) {
+  .storyCard {
+    flex-direction: row;
+    align-items: center;
+    padding: 28px 28px;
+    gap: 24px;
+  }
+
+  .storyCardReversed {
+    flex-direction: row-reverse;
+  }
+
+  .storySketchBox {
+    width: 145px;
+  }
+}
+
+/* Big activity sketches placed between stories */
+.interludeSection {
+  margin: 56px auto;
+  text-align: center;
+  max-width: 420px;
+  padding: 18px 16px;
+  background-color: rgba(255, 255, 255, 0.42);
+  border-radius: 26px;
+  border: 2px dashed rgba(74, 63, 53, 0.25);
+}
+
+/* =========================================
+   6. SINCERE CLOSING BIRTHDAY SECTION
+   ========================================= */
+.closingSection {
+  margin-top: 72px;
+  text-align: center;
+}
+
+.closingSketchWrap {
+  width: 100%;
+  max-width: 440px;
+  margin: 0 auto 28px auto;
+  background-color: rgba(224, 212, 247, 0.32);
+  border: 2.5px solid #4A3F35;
+  border-radius: 28px;
+  padding: 16px 12px;
+  box-shadow: 5px 6px 0px rgba(74, 63, 53, 0.12);
+}
+
+.wishCard {
+  background-color: #FDE5EF;
+  border: 2.5px solid #4A3F35;
+  border-radius: 28px;
+  padding: 32px 24px;
+  box-shadow: 6px 7px 0px rgba(74, 63, 53, 0.14);
+}
+
+.wishText {
+  font-size: clamp(1.22rem, 3vw, 1.4rem);
+  line-height: 1.75;
+  margin: 0 0 22px 0;
+  color: #4A3F35;
+  text-align: center;
+}
+
+.signatureText {
+  font-size: 1.3rem;
+  margin: 0;
+  color: #6B5B4E;
+}
+
+.psText {
+  font-size: 1.08rem;
+  margin: 18px auto 0 auto;
+  padding-top: 14px;
+  border-top: 2px dashed rgba(74, 63, 53, 0.25);
+  max-width: 520px;
+  color: #6B5B4E;
+}
+
+/* =========================================
+   7. INTERACTIVE BUTTONS, WISH BUBBLE, CONFETTI
+   ========================================= */
+.buttonRow {
+  margin-top: 34px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+}
+
+.actionButton {
+  font-family: "Patrick Hand", "Comic Sans MS", cursive, sans-serif;
+  font-size: 1.15rem;
+  color: #4A3F35;
+  border: 2.5px solid #4A3F35;
+  border-radius: 999px;
+  padding: 12px 24px;
+  cursor: pointer;
+  box-shadow: 3px 4px 0px #4A3F35;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.2s ease;
+}
+
+.actionButton:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 5px 0px #4A3F35;
+}
+
+.actionButton:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 2px 0px #4A3F35;
+}
+
+.replayButton {
+  background-color: #C8F0E0;
+}
+
+.wishButton {
+  background-color: #F8C8DC;
+}
+
+.wishBubbleWrap {
+  margin-top: 24px;
+  min-height: 64px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.wishBubble {
+  position: relative;
+  display: none;
+  background-color: #E0D4F7;
+  border: 2.5px solid #4A3F35;
+  border-radius: 22px;
+  padding: 14px 22px;
+  font-size: 1.2rem;
+  color: #4A3F35;
+  max-width: 460px;
+  box-shadow: 4px 5px 0px rgba(74, 63, 53, 0.16);
+  animation: popIn 0.45s cubic-bezier(0.22, 1.3, 0.36, 1) forwards;
+}
+
+.wishBubble::before {
+  content: "";
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%) rotate(45deg);
+  width: 18px;
+  height: 18px;
+  background-color: #E0D4F7;
+  border-top: 2.5px solid #4A3F35;
+  border-left: 2.5px solid #4A3F35;
+}
+
+.wishBubble.isShown {
+  display: inline-block;
+}
+
+@keyframes popIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.8) translateY(10px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.confettiContainer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 50;
+}
+
+.confettiPiece {
+  position: absolute;
+  opacity: 0;
+  animation: confettiBurst 2.4s ease-out forwards;
+}
+
+.confettiCircle {
+  border-radius: 50%;
+}
+
+.confettiDiamond {
+  transform: rotate(45deg);
+  border-radius: 2px;
+}
+
+.confettiTriangle {
+  width: 0 !important;
+  height: 0 !important;
+  background-color: transparent !important;
+  border-left: 7px solid transparent;
+  border-right: 7px solid transparent;
+  border-bottom: 13px solid currentColor;
+}
+
+@keyframes confettiBurst {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(0deg) scale(0.8);
+  }
+
+  35% {
+    opacity: 1;
+    transform: translate(var(--txMid), var(--tyMid)) rotate(180deg) scale(1.1);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(var(--txEnd), var(--tyEnd)) rotate(540deg) scale(0.85);
+  }
+}
+
+/* =========================================
+   8. SCROLL REVEAL AND SVG DRAWING ANIMATIONS
+   ========================================= */
+.revealOnScroll {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.revealOnScroll.isVisible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.sketchSvg {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+
+.sketchFill {
+  opacity: 0;
+  transition: opacity 0.7s ease 0.45s;
+}
+
+.sketchSvg.isDrawn .sketchFill {
+  opacity: 1;
+}
+
+/* Subtle flicker for the birthday candle flame */
+.candleFlame {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: flameWiggle 1.6s infinite ease-in-out;
+}
+
+@keyframes flameWiggle {
+
+  0%,
+  100% {
+    transform: scale(1) rotate(-2deg);
+  }
+
+  50% {
+    transform: scale(1.08) rotate(3deg);
+  }
+}
+
+/* =========================================
+   9. ACCESSIBILITY: REDUCED MOTION SUPPORT
+   ========================================= */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .revealOnScroll {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .sketchFill {
+    opacity: 1 !important;
+    transition: none !important;
+  }
+
+  .scrollArrow,
+  .candleFlame,
+  .wishBubble {
+    animation: none !important;
+  }
+
+  .confettiPiece {
+    display: none !important;
+  }
+
+  .scrollTrackerStar {
+    display: none;
+  }
+}
